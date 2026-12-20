@@ -271,11 +271,11 @@ html{overflow-x:clip}
 @media(max-width:760px){
   /* hero stacks: 3D object, name, then the intro and buttons, all in the normal flow */
   .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;padding-top:64px}
-  .stage{position:relative;inset:auto;height:40svh;min-height:270px;flex:none}
+  .stage{position:relative;inset:auto;height:34svh;min-height:230px;flex:none}
   .fallback{top:50%;width:62vw}
   .htext{position:relative;inset:auto;padding:0 18px;margin-top:-18px;z-index:2}
   .avail{margin-bottom:8px}
-  .name{font-size:25vw;line-height:.82}
+  .name{font-size:23vw;line-height:.82}
   .what{position:relative;inset:auto;left:auto;right:auto;top:auto;width:auto;margin:16px 18px 30px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
   .what p{font-size:15px}
   .hcta{flex-wrap:wrap}

@@ -1,53 +1,31 @@
-# jose-villa-site
+# Jose Villa — portfolio
 
-Jose Villa's portfolio. Astro, plain CSS and a few lines of vanilla TypeScript.
-Flat colour and organic, Haikei-style shapes; no gradients, no UI framework.
+Astro site. Light, minimal layout with a 3D glass hero (three.js), smooth scroll (Lenis) and scroll animations (GSAP ScrollTrigger).
 
-## Commands
+## Run
+```
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # type-checks, then builds to dist/
+```
 
-| Command           | Action                                   |
-| :---------------- | :--------------------------------------- |
-| `npm install`     | Install dependencies                     |
-| `npm run dev`     | Dev server at `localhost:4321`           |
-| `npm run build`   | Production build to `./dist/`            |
-| `npm run preview` | Preview the production build             |
-| `npm test`        | Unit tests for the shape generators      |
+## Deploy (Cloudflare)
+Static site, output in `dist/`.
+- **Workers & Pages → Create → Import a repository** (this repo, branch `main`)
+  - Build command: `npm run build`
+  - Deploy command (Workers): `npx wrangler deploy` (uses `wrangler.jsonc`)
+  - Or, as a Pages project: build output directory `dist`
+- Optional variable `PUBLIC_SITE_URL` = the final address (used for canonical links and social cards).
 
-## Editing content
+## Edit content
+- Text, projects, jobs and links: `src/data/site.ts`
+- Project window write-ups, screenshots and links: `src/data/details.json` (images in `public/img/p/<project>/`)
+- Bildeo sample sites: `bildeo` list in `src/data/site.ts` (images in `public/img/bildeo/`)
 
-- **Projects:** one markdown file per project in `src/content/projects/`.
-  - `group: featured` shows it as a colour band in *Selected work*; `group: more` lists it in the *More work* index.
-  - `order` sets the position, `color` picks the band/dot colour (`orange`, `sky`, `sun`, `leaf`, `blue`).
-  - `cover` + `gallery` (images in `src/assets/projects/<id>/`) feed the screenshot carousel.
-  - `embedUrl` loads a live demo in the project window instead of screenshots; `liveUrl` adds a "Visit live site" button.
-  - Use `year`, or `when` for a label such as "3-month engagement".
-- **Experience:** `src/content/experience/`. `group: current` for the main timeline, `group: earlier` for the compact list.
-- **Hero, About, Toolkit, Contact copy:** in the matching file in `src/components/`.
-- **CV:** replace `public/Jose-Daniel-Villa-Resume.pdf` (same file name).
+## Structure
+- `src/components/` one file per section (Nav, Hero, Intro, Work, Experience, Websites, About, Contact)
+- `src/scripts/motion.ts` smooth scroll, scroll animations, project window, contact form
+- `src/scripts/scene.ts` the 3D hero (glass AI star, database, chart and laptop), loaded after first paint
+- `src/styles/global.css` colours (`:root`), type and layout
 
-Every project opens in a dialog with its own link, e.g. `/#project-proaxis`, so you can send a client straight to one project.
-
-## Environment
-
-Copy `.env.example` to `.env` locally, and set the same variables in Vercel:
-
-- `PUBLIC_SITE_URL`: canonical URL (sitemap, canonical links, social card).
-- `PUBLIC_WEB3FORMS_KEY`: required for the contact form to deliver messages (free at web3forms.com).
-
-## Deploying
-
-- **GitHub Pages:** `.github/workflows/pages.yml` builds and publishes on every push to `main`,
-  at `https://josedavilla.github.io/jose-villa-site/`. One-time setup: Settings → Pages →
-  Source: **GitHub Actions**. To enable the contact form there, add a repository secret
-  `PUBLIC_WEB3FORMS_KEY`.
-- **Vercel / any root domain:** no setup; leave `BASE_PATH` unset. `BASE_PATH` only exists so
-  links work under the Pages sub-path; use `withBase()` (`src/lib/paths.ts`) for any new
-  site-relative link.
-
-## Design notes
-
-- Palette and type scale live as CSS variables at the top of `src/styles/global.css`.
-- Shapes come from `src/lib/shapes.ts` (seeded, generated at build time, zero client JS).
-- Fonts: Rubik (display) and Figtree (body), self-hosted via Fontsource.
-- The social card is `public/og/default.png`, drawn in the hero's look; regenerate it with `node scripts/og-card.mjs` (needs Playwright).
-- `.npmrc` sets `legacy-peer-deps` to work around an npm peer-resolution bug with this dependency set.
+The contact form has no backend: it opens the visitor's email app with the message filled in.

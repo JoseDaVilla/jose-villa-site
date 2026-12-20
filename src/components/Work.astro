@@ -1,0 +1,56 @@
+---
+import { projects } from "../data/site";
+
+const cats = ["All", "Platforms", "Client work", "Labs"];
+const rowColors = ["var(--a1)", "var(--a3)", "var(--a4)"];
+---
+<section class="wrap" id="work">
+  <div class="whead">
+    <h2>Work</h2>
+    <p>Production systems I led from architecture to launch, plus client sites and experiments. Open any project to preview it.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter projects" id="filters">
+    {cats.map((c, i) => <button type="button" data-c={c} aria-pressed={i === 0 ? "true" : "false"}>{c}</button>)}
+  </div>
+  <ol class="idx" id="idx">
+    {projects.map((p, i) => (
+      <li class="row" style={`--rowc:${rowColors[i % 3]}`} data-i={i} data-cat={p.category}>
+        <span class="fill" aria-hidden="true"></span>
+        <button type="button" aria-haspopup="dialog">
+          <span class="t">{p.name}</span>
+          <span class="d">{p.desc}</span>
+          <span class="y">{p.year ?? p.kind}</span>
+          <span class="go" aria-hidden="true">→</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<div class="peek" id="peek" aria-hidden="true"><img id="peekimg" alt="" width="1200" height="600" /></div>
+
+<div class="win" id="win" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="wtitle" aria-hidden="true">
+  <div class="wbox">
+    <div class="wbar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="wtabs" id="wtabs" hidden>
+        <button type="button" data-v="shot" aria-pressed="true">Screens</button>
+        <button type="button" data-v="live" aria-pressed="false">Try it live</button>
+      </span>
+      <span class="url" id="wurl"></span>
+      <button type="button" id="wclose" aria-label="Close">Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="wbody">
+      <div class="wmedia">
+        <div class="wstage" id="wstage"></div>
+        <button type="button" class="wnav prev" id="wprev" aria-label="Previous screen">←</button>
+        <button type="button" class="wnav next" id="wnext" aria-label="Next screen">→</button>
+        <span class="wcount" id="wcount" aria-live="polite"></span>
+        <div class="wthumbs" id="wthumbs"></div>
+      </div>
+      <div class="winfo" id="winfo"></div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="projects-data" set:html={JSON.stringify(projects)} />

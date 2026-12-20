@@ -1,12 +1,17 @@
-// @ts-check
-import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
+import { defineConfig } from "astro/config";
 
-// https://astro.build/config
+// PREVIEW=1 builds a copy that loads three, gsap and lenis from a CDN (used only for the claude.ai preview).
+const preview = process.env.PREVIEW === "1";
+
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://jose-villa-site.vercel.app',
-  // Sub-path when hosted on GitHub Pages (BASE_PATH=/jose-villa-site); root elsewhere.
-  base: process.env.BASE_PATH || '/',
-  output: 'static',
-  integrations: [sitemap()],
+  // set PUBLIC_SITE_URL in the host (Cloudflare) once the final domain is known
+  site: process.env.PUBLIC_SITE_URL || "https://jose-villa-site.vercel.app",
+  outDir: preview ? "./dist-preview" : "./dist",
+  vite: {
+    // three.js is loaded lazily in its own chunk, so a larger chunk is expected
+    build: {
+      chunkSizeWarningLimit: 800,
+      ...(preview ? { rolldownOptions: { external: [/^three(\/.*)?$/, /^gsap(\/.*)?$/, /^lenis$/] } } : {}),
+    },
+  },
 });

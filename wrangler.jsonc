@@ -1,0 +1,8 @@
+// Cloudflare deploy: static files from dist/ (run `npm run build` first)
+{
+  "name": "jose-villa-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

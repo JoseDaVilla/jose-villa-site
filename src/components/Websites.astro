@@ -1,0 +1,23 @@
+---
+import { bildeo } from "../data/site";
+---
+<section class="lab" id="websites">
+  <div class="wrap labhead">
+    <h2>Websites</h2>
+    <p>Concept sites I designed and built under <a href="https://bildeo.co" target="_blank" rel="noopener">Bildeo</a>, each with its own style for its sector. Hover to scroll through one, open it to try it live.</p>
+  </div>
+  <div class="rail" id="rail">
+    {bildeo.map((s, i) => (
+      <article class="card site" data-b={i}>
+        <button type="button" class="sframe" aria-haspopup="dialog" aria-label={`Preview ${s.name}`}>
+          <span class="sbar" aria-hidden="true"><i></i><i></i><i></i><em>{s.url.replace("https://", "")}</em></span>
+          <span class="sview"><img src={`/img/bildeo/${s.id}-full.webp`} width="1000" height="3000" alt={`Screenshot of the ${s.name} website`} loading="lazy" decoding="async" /></span>
+        </button>
+        <h3>{s.name}</h3>
+        <div class="k">{s.sector} · {s.style}</div>
+        <p>{s.desc}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<script type="application/json" id="bildeo-data" set:html={JSON.stringify(bildeo)} />

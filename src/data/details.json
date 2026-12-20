@@ -1,0 +1,344 @@
+{
+ "callexchange": {
+  "gallery": [
+   {
+    "src": "/img/p/callexchange/01.webp",
+    "w": 1352,
+    "h": 624
+   },
+   {
+    "src": "/img/p/callexchange/02.webp",
+    "w": 1290,
+    "h": 627
+   },
+   {
+    "src": "/img/p/callexchange/03.webp",
+    "w": 1040,
+    "h": 612
+   },
+   {
+    "src": "/img/p/callexchange/04.webp",
+    "w": 1041,
+    "h": 614
+   },
+   {
+    "src": "/img/p/callexchange/05.webp",
+    "w": 904,
+    "h": 564
+   }
+  ],
+  "body": "<p><strong>Turn every call into revenue.</strong> ProAxis is now a full exchange for calls, leads and bookings: traffic is captured, routed to the buyer who pays most, verified by AI and paid out, whether the deal is per call, lead, appointment or action. It grew out of the original ProAxis agency platform, but buying and selling live calls needed its own architecture. It now generates <strong>more than $6,000 in profit every day</strong>.</p><p><strong>Real-time bidding on both sides.</strong> Publishers send traffic by ping-post; the exchange pings each buyer's RTB endpoint and the best bid wins. The RTB logs show every request in both directions with win rate, error rate and latency, plus duplicates, late responses, throttles, caps, resenders and blocked buyers. <strong>Lead RTB</strong> runs the same live auction for form leads, with deliveries, returns, compliance and a lead-to-call view that hands sold leads a tracking number and offers their calls to the same buyer first.</p><p><strong>Telephony and integrations.</strong> Call inventory comes in from networks like <strong>eLocal</strong> and <strong>Ringba</strong> and through numbers provisioned on <strong>Twilio</strong>, billed against a per-tenant telephony wallet.</p><p><strong>Multi-tenant and white-label.</strong> Each partner runs its own exchange under its own brand (Standalone), with its own publishers, buyers, campaigns, phone numbers, onboarding, ID verification, contracts, Stripe payouts and reports. <strong>Market Intelligence</strong> turns calls, leads, RTB requests and unsold traffic into a demand map and market reports: demand score, unsold opportunities, average bid and suggested budget by city and vertical.</p><p>Built with Next.js and a Node.js service layer for telephony, bidding, routing and settlement.</p>",
+  "stack": [
+   "Next.js",
+   "Node.js",
+   "Twilio",
+   "AI",
+   "RTB",
+   "Multi-tenant"
+  ],
+  "role": "Lead engineer",
+  "year": "2026",
+  "when": null,
+  "live": "https://proaxis.ai",
+  "embed": null,
+  "repo": null
+ },
+ "proaxis": {
+  "gallery": [
+   {
+    "src": "/img/p/proaxis/01.webp",
+    "w": 1352,
+    "h": 589
+   },
+   {
+    "src": "/img/p/proaxis/02.webp",
+    "w": 1346,
+    "h": 592
+   },
+   {
+    "src": "/img/p/proaxis/03.webp",
+    "w": 1344,
+    "h": 597
+   },
+   {
+    "src": "/img/p/proaxis/04.webp",
+    "w": 1347,
+    "h": 595
+   },
+   {
+    "src": "/img/p/proaxis/05.webp",
+    "w": 1344,
+    "h": 595
+   },
+   {
+    "src": "/img/p/proaxis/06.webp",
+    "w": 1365,
+    "h": 593
+   }
+  ],
+  "body": "<p>A white-label SaaS that lets entrepreneurs spin up and run their own branded digital marketing agency in days, not months. Each tenant gets a fully-configured workspace (CRM, training academy, drag-and-drop form builder, payment processing, scheduling) wired to their own domain and merchant identity.</p><p>The hard part was <strong>Stripe Connected Accounts</strong>: every tenant collects payments under their own merchant ID, with platform fees routed back to the parent business automatically. The system also generates Zoom links on calendar booking, runs a drag-and-drop form builder for client intake, and tracks downstream commissions for partner referrals end-to-end.</p><p>Multi-tenant from day one. Built on Next.js, a Node.js service layer, PostgreSQL, and AWS.</p>",
+  "stack": [
+   "Next.js",
+   "Node.js",
+   "PostgreSQL",
+   "Stripe Connect",
+   "AWS"
+  ],
+  "role": "Lead engineer",
+  "year": "2025",
+  "when": null,
+  "live": null,
+  "embed": null,
+  "repo": null
+ },
+ "elc": {
+  "gallery": [
+   {
+    "src": "/img/p/elc/01.webp",
+    "w": 1346,
+    "h": 591
+   },
+   {
+    "src": "/img/p/elc/02.webp",
+    "w": 1357,
+    "h": 586
+   },
+   {
+    "src": "/img/p/elc/03.webp",
+    "w": 1220,
+    "h": 473
+   },
+   {
+    "src": "/img/p/elc/04.webp",
+    "w": 1357,
+    "h": 592
+   },
+   {
+    "src": "/img/p/elc/05.webp",
+    "w": 1344,
+    "h": 589
+   }
+  ],
+  "body": "<p>A real-time call exchange that powers a leads marketplace. Sellers list inbound call inventory; buyers configure their criteria; the routing layer matches and connects calls <strong>live</strong> as they come in.</p><p>Behind the matching engine sits the operational machinery a marketplace actually needs to run: payouts, dispute handling, reporting, and the data flow needed to settle who-bought-what at the end of each cycle. Two-sided marketplaces only work when both sides trust the math.</p><p>Built on Node.js with PostgreSQL, designed for sub-second routing latency under sustained call volume.</p>",
+  "stack": [
+   "Node.js",
+   "PostgreSQL",
+   "Real-time",
+   "Marketplace"
+  ],
+  "role": "Lead engineer",
+  "year": "2025",
+  "when": null,
+  "live": null,
+  "embed": null,
+  "repo": null
+ },
+ "grascan": {
+  "gallery": [
+   {
+    "src": "/img/p/grascan/01.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/img/p/grascan/02.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/img/p/grascan/03.webp",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/img/p/grascan/04.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "body": "<p>Grascan Build is the new building division of Grascan Construction, delivering commercial, industrial, institutional, transit and multi-unit residential projects across the Greater Toronto Area.</p><p>I designed and built their corporate site from the client's brand and content documents: <strong>15 pages</strong> covering services, markets, safety, careers, projects and news, with a full dropdown menu on desktop and a nested menu on mobile.</p><p>The logo was <strong>vectorised from the original</strong> and animated: the towers rise floor by floor and the wordmark reveals itself in an intro that lands in the navbar over a photo hero. Static Astro with Tailwind and about <strong>5 KB of custom JavaScript</strong>, the brand palette held in one set of tokens, and content kept in data files so the client's copy can change without touching layouts.</p>",
+  "stack": [
+   "Astro",
+   "Tailwind",
+   "TypeScript",
+   "SVG animation"
+  ],
+  "role": "Designer & developer",
+  "year": "2026",
+  "when": null,
+  "live": "https://grascan-build.vercel.app",
+  "embed": null,
+  "repo": null
+ },
+ "hammercrest": {
+  "gallery": [
+   {
+    "src": "/img/p/hammercrest/01.webp",
+    "w": 1600,
+    "h": 725
+   },
+   {
+    "src": "/img/p/hammercrest/02.webp",
+    "w": 1600,
+    "h": 723
+   },
+   {
+    "src": "/img/p/hammercrest/03.webp",
+    "w": 1389,
+    "h": 868
+   }
+  ],
+  "body": "<p>Property maintenance and contracting service for Toronto and the wider GTA, serving both homeowners and commercial property managers.</p><p>I designed and built their customer-facing web platform, presenting seven trades (<strong>roofing, HVAC, plumbing, electrical, painting, flooring and handyman work</strong>) under a single \"Fixed fast. Done right.\" brand voice, with a four-step path from consultation through final walkthrough.</p><p>Every call to action routes to <strong>WhatsApp</strong> for same-day quotes, so lead capture happens where their tradespeople already work instead of in another inbox. Built with Astro, React and Tailwind for fast load times and strong SEO.</p>",
+  "stack": [
+   "Astro",
+   "React",
+   "Tailwind",
+   "WhatsApp"
+  ],
+  "role": "Full-stack developer",
+  "year": "2026",
+  "when": null,
+  "live": "https://hammercrest.ca",
+  "embed": null,
+  "repo": null
+ },
+ "legal": {
+  "gallery": [
+   {
+    "src": "/img/p/legal/01.webp",
+    "w": 1600,
+    "h": 754
+   },
+   {
+    "src": "/img/p/legal/02.webp",
+    "w": 360,
+    "h": 321
+   },
+   {
+    "src": "/img/p/legal/03.webp",
+    "w": 1600,
+    "h": 756
+   }
+  ],
+  "body": "<p>A document automation platform for a law firm that replaced their manual paralegal drafting workflow with a self-serve flow. Clients fill in a structured form; the system maps submissions onto a library of legal document templates and produces a ready-to-review document at submission time, saving <strong>hours per case</strong> in attorney time.</p><p>Delivered as a 3-month engagement. Python handled the templating engine and document assembly; a Node.js service fronted the form intake, validation, and submission lifecycle.</p>",
+  "stack": [
+   "Node.js",
+   "Python",
+   "Templating",
+   "Forms"
+  ],
+  "role": "Full-stack developer",
+  "year": null,
+  "when": "3-month engagement",
+  "live": null,
+  "embed": null,
+  "repo": null
+ },
+ "bot": {
+  "gallery": [
+   {
+    "src": "/img/p/bot/01.webp",
+    "w": 1347,
+    "h": 552
+   },
+   {
+    "src": "/img/p/bot/02.webp",
+    "w": 1349,
+    "h": 569
+   }
+  ],
+  "body": "<p>A Python trading bot that runs microtrade strategies against real-time tick data across <strong>20+ symbols</strong>. Live ticks stream in via the Alpaca API; historical context loads from EODHD. Strategy logic is tuned to short-window price movement, with the position-sizing and risk layer designed around the brief windows the strategy actually trades.</p><p>The interesting engineering problem isn't the strategy itself. It's everything around it: keeping the tick pipeline lossless under bursty load, executing orders before the edge evaporates, and reconciling positions cleanly when the broker's view and the bot's view drift apart.</p>",
+  "stack": [
+   "Python",
+   "Alpaca",
+   "EODHD",
+   "Real-time"
+  ],
+  "role": "Solo build",
+  "year": "2024",
+  "when": null,
+  "live": null,
+  "embed": null,
+  "repo": null
+ },
+ "galaxy": {
+  "gallery": [
+   {
+    "src": "/img/p/galaxy/01.webp",
+    "w": 1280,
+    "h": 720
+   }
+  ],
+  "body": "<p>A visually stunning galaxy generator built with <strong>Three.js</strong> and custom <strong>GLSL</strong> shaders. Users tune the parameters in real time and watch the galaxy regenerate live in the browser, a sandbox for demonstrating advanced WebGL techniques on a single canvas.</p><p>- Custom GLSL vertex and fragment shaders - Interactive parameter controls - Optimized for performance - Dynamic spin and color customization</p>",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "WebGL"
+  ],
+  "role": "Personal project",
+  "year": "2024",
+  "when": null,
+  "live": "https://galaxy-generator-animated-amber.vercel.app/",
+  "embed": "https://galaxy-generator-animated-amber.vercel.app/",
+  "repo": null
+ },
+ "portal": {
+  "gallery": [
+   {
+    "src": "/img/p/portal/01.webp",
+    "w": 1280,
+    "h": 720
+   }
+  ],
+  "body": "<p>A 3D gallery space built with <strong>Three.js</strong> and modeled in <strong>Blender</strong>. Users navigate a virtual environment to explore projects on display. Custom GLSL shaders carry the look and feel of the room; the navigation and interaction layer is tuned to feel intuitive on both desktop and mobile.</p><p>- Immersive 3D environment - Custom GLSL shaders - Intuitive navigation - Dynamic content loading - Mobile-optimized performance</p>",
+  "stack": [
+   "Three.js",
+   "Blender",
+   "WebGL"
+  ],
+  "role": "Personal project",
+  "year": "2024",
+  "when": null,
+  "live": "https://portal-chi-five.vercel.app/",
+  "embed": "https://portal-chi-five.vercel.app/",
+  "repo": null
+ },
+ "bildeo": {
+  "gallery": [
+   {
+    "src": "/img/p/bildeo/01.webp",
+    "w": 1389,
+    "h": 868
+   },
+   {
+    "src": "/img/p/bildeo/02.webp",
+    "w": 1389,
+    "h": 868
+   },
+   {
+    "src": "/img/p/bildeo/03.webp",
+    "w": 1389,
+    "h": 868
+   },
+   {
+    "src": "/img/p/bildeo/04.webp",
+    "w": 1389,
+    "h": 868
+   }
+  ],
+  "stack": [
+   "Astro",
+   "TypeScript",
+   "Cloudflare Pages",
+   "Wompi",
+   "AI assistant"
+  ],
+  "role": "Founder",
+  "year": "2026",
+  "when": null,
+  "live": "https://bildeo.co",
+  "embed": null,
+  "repo": null,
+  "body": "<p><strong>You bring the idea, we put it to work.</strong> Bildeo is my own digital studio, based in Medellín. Businesses tell us what they need, in their own words and with references, and we design, build and launch it: websites and online stores, custom web apps, automations, AI assistants and data work.</p><p><strong>Prices before anything starts.</strong> Every service shows a starting price and timeline up front, and each project gets a written quote with options to compare.</p><p><strong>A client portal for every project.</strong> Once a project starts, the client follows progress and milestones, reviews and approves each delivery, messages the team, pays instalments online by card, PSE or Nequi through Wompi, keeps the quote, contract and receipts as PDFs, and can ask Bil, the project assistant, at any hour.</p><p><strong>14 live sample sites.</strong> Each one has its own style for its sector, from a 3D sneaker store to a sales dashboard built from a messy spreadsheet. They are in the Websites section below.</p>"
+ }
+}

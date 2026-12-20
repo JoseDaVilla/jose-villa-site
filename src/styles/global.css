@@ -271,12 +271,12 @@ html{overflow-x:clip}
 @media(max-width:760px){
   /* hero stacks: 3D object, name, then the intro and buttons, all in the normal flow */
   .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;padding-top:64px}
-  .stage{position:relative;inset:auto;height:46svh;min-height:300px;flex:none}
+  .stage{position:relative;inset:auto;height:40svh;min-height:270px;flex:none}
   .fallback{top:50%;width:62vw}
   .htext{position:relative;inset:auto;padding:0 18px;margin-top:-18px;z-index:2}
   .avail{margin-bottom:8px}
-  .name{font-size:27vw;line-height:.82}
-  .what{position:relative;inset:auto;left:auto;right:auto;top:auto;width:auto;margin:22px 18px 30px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .name{font-size:25vw;line-height:.82}
+  .what{position:relative;inset:auto;left:auto;right:auto;top:auto;width:auto;margin:16px 18px 30px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
   .what p{font-size:15px}
   .hcta{flex-wrap:wrap}
   .go-btn{flex:1 1 auto;justify-content:space-between}
@@ -303,7 +303,11 @@ html{overflow-x:clip}
   .wmedia{display:block;min-height:auto;padding:12px}
   .wstage{height:auto;aspect-ratio:16/10;max-height:44svh}
   .wstage.tall{aspect-ratio:auto;height:52svh}
-  .wthumbs{margin-top:10px}
+  .wthumbs{margin-top:10px;scrollbar-width:none}
+  .wthumbs::-webkit-scrollbar{display:none}
+  #wclose{margin-left:auto}
+  .roles{margin-top:10px}
+  .hcta{margin-top:16px}
   .wthumbs button{width:72px}
   .wnav{top:calc(12px + (100vw - 24px) * 5 / 16 - 19px);width:38px;height:38px;font-size:16px}
   .wnav.prev{left:20px}.wnav.next{right:20px}

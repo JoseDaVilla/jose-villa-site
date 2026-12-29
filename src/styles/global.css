@@ -299,6 +299,7 @@ html{overflow-x:clip}
 .fd.b{background:radial-gradient(ellipse at 40% 30%,#cfdcff 0,#6f8fff 45%,#2f4bff 100%)}
 .fd.s{background:radial-gradient(ellipse at 40% 30%,#ffffff 0,#cfe0ff 50%,#8fb2ff 100%)}
 .fd.m{background:radial-gradient(ellipse at 40% 30%,#eafff6 0,#9feccc 50%,#38c99a 100%)}
+@media (max-width:760px){.fd:nth-child(3),.fd:nth-child(4),.fd:nth-child(7),.fd:nth-child(8){display:none}.fd:nth-child(1){left:-24%!important;top:5%!important;width:50vw!important}.fd:nth-child(2){left:-28%!important;top:70%!important;width:54vw!important}.fd:nth-child(5){left:74%!important;top:3%!important;width:50vw!important}.fd:nth-child(6){left:76%!important;top:68%!important;width:54vw!important}}
 .hcenter{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px clamp(18px,4vw,40px) 150px;pointer-events:none}
 .hcenter a{pointer-events:auto}
 .avail{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;font-size:14px;font-weight:500}

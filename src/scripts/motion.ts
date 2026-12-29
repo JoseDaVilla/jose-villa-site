@@ -126,6 +126,11 @@ addEventListener("keydown", (e) => {
   }
 });
 
+/* ---------- hero clock: local time in Medellín ---------- */
+const clock = document.getElementById("clock");
+const tick = () => { if (clock) clock.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Bogota" }).format(new Date()); };
+tick(); setInterval(tick, 20000);
+
 /* ---------- contact ---------- */
 const copy = $<HTMLButtonElement>("copy");
 copy.addEventListener("click", async () => {
@@ -171,11 +176,11 @@ if (reduce) {
 
   // name lines rise on load (whole words, so the letter spacing never changes)
   gsap.from(".name .ln > span", { yPercent: 105, duration: 1.2, ease: "expo.out", stagger: 0.09, delay: 0.15 });
-  gsap.from([".what", ".nav"], { opacity: 0, y: 20, duration: 1, ease: "expo.out", delay: 0.5, stagger: 0.1 });
+  gsap.from([".avail", ".hsub", ".hcta", ".nav", ".hfoot"], { opacity: 0, y: 18, duration: 1, ease: "expo.out", delay: 0.45, stagger: 0.08 });
 
   // hero: progress for the 3D scene, text drifts away
   ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => (HERO.p = s.progress) });
-  gsap.to(".name", { yPercent: -40, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".hcenter", { y: () => -innerHeight * 0.18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
 
   // statement words light up as you scroll
   const ws = [...document.querySelectorAll(".state .w")];

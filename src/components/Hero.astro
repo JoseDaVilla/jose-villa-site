@@ -1,24 +1,31 @@
 ---
 import { site } from "../data/site";
+// Fallback discs, shown only when the browser can't draw the 3D scene.
+const discs = [
+  { x: -6, y: 8, s: 30, r: -22, c: "b" }, { x: -2, y: 46, s: 32, r: -30, c: "s" }, { x: 22, y: 66, s: 14, r: -38, c: "m" }, { x: 36, y: 80, s: 9, r: -48, c: "b" },
+  { x: 76, y: 6, s: 30, r: 24, c: "m" }, { x: 72, y: 44, s: 31, r: 30, c: "b" }, { x: 66, y: 64, s: 14, r: 36, c: "s" }, { x: 56, y: 80, s: 9, r: 46, c: "m" },
+];
 ---
 <div class="hero" id="top">
-  <div class="stage" id="stage" aria-hidden="true"><div class="fallback"></div></div>
-  <div class="htext">
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="fallback">{discs.map((d) => <i class={`fd ${d.c}`} style={`left:${d.x}%;top:${d.y}%;width:${d.s}vw;transform:rotate(${d.r}deg)`}></i>)}</div>
+  </div>
+  <div class="hcenter">
     <p class="avail"><i aria-hidden="true"></i>{site.status}</p>
     <h1 class="name">
       <span class="sr">{site.name}, {site.role}</span>
       <span class="ln" aria-hidden="true"><span>Jose</span></span>
-      <span class="ln" aria-hidden="true"><span>Villa</span></span>
+      <span class="ln hl" aria-hidden="true"><span>Villa</span></span>
     </h1>
+    <p class="hsub">Lead full-stack developer and consultant building the platforms, automations and web apps businesses run on.</p>
+    <div class="hcta">
+      <a class="go-btn" href="#work">View my work<span aria-hidden="true">→</span></a>
+      <a class="ghost-btn" href="#contact">Get in touch</a>
+    </div>
   </div>
-  <aside class="what">
-      <b>{site.tagline}</b>
-      <p>{site.headline} {site.heroBlurb}</p>
-      <div class="roles">{site.roles.map((r) => <span>{r}</span>)}</div>
-      <div class="hcta">
-        <a class="go-btn" href="#contact">Start a project<span aria-hidden="true">→</span></a>
-        <a class="go-link" href="#work">See my work</a>
-      </div>
-  </aside>
-  <div class="hint" aria-hidden="true"><i></i>Scroll</div>
+  <div class="hfoot" aria-hidden="true">
+    <span class="clock">GMT-5 <b id="clock">--:--</b></span>
+    <span class="scrollcue"><i></i>Scroll to explore</span>
+    <span class="place">Medellín, CO</span>
+  </div>
 </div>

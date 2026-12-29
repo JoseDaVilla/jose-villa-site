@@ -1,10 +1,9 @@
-// Hero 3D: one glass object that changes every few seconds:
-// AI sparkle -> database -> analytics chart -> glass laptop.
-// Two small pieces orbit around it. Loaded after first paint (see pages/index.astro).
-// Reads window.HERO (scroll progress and pointer), which motion.ts keeps updated.
+// Hero 3D: thick glass discs around the centred name, big and cut off at the sides,
+// smaller towards the bottom centre, with soft coloured shadows on the floor.
+// They fly in on load, float a little, follow the pointer, and fan out and turn as you scroll.
+// Loaded after first paint (see pages/index.astro). Reads window.HERO, which motion.ts keeps updated.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 const host = document.getElementById("stage") as HTMLElement;
 const H = window.HERO || { p: 0, mx: 0, my: 0 };
@@ -12,222 +11,176 @@ const H = window.HERO || { p: 0, mx: 0, my: 0 };
 let renderer: THREE.WebGLRenderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" }); }
 catch (e) { document.documentElement.classList.add("no3d"); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+const small = innerWidth < 760;
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.6));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMappingExposure = 1.05;
+renderer.transmissionResolutionScale = small ? 0.6 : 0.75;
 host.appendChild(renderer.domElement);
 document.documentElement.classList.remove("no3d");
 
-/* ---------- light and reflections ---------- */
+/* ---------- light, reflections and the backdrop the glass refracts ---------- */
 const scene = new THREE.Scene();
 const env = new RoomEnvironment();
 const panel = (c: number, x: number, y: number, z: number, w: number, h: number, ry: number) => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
   m.position.set(x, y, z); m.rotation.y = ry; env.add(m);
 };
-panel(0x6f95ff, -9, 3, 2, 3, 18, Math.PI / 2);
-panel(0xff8fc4, 9, 1, -3, 3, 14, -Math.PI / 2);
-panel(0x8de8c4, 2, 8, 9, 10, 2, Math.PI);
-scene.environment = new THREE.PMREMGenerator(renderer).fromScene(env, 0.02).texture;
+panel(0x5f86ff, -9, 3, 2, 4, 18, Math.PI / 2);
+panel(0x7fe3c0, 9, 1, -3, 4, 14, -Math.PI / 2);
+panel(0xffffff, 0, 9, 6, 14, 3, Math.PI);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(env, 0.03).texture;
+scene.environmentIntensity = 1.15;
 
-// Backdrop: the page colour with soft streaks of coloured light. Glass refracts it, which is what makes it read as glass.
 function backdrop() {
   const c = document.createElement("canvas"); c.width = 1600; c.height = 1000;
   const x = c.getContext("2d")!;
   x.fillStyle = getComputedStyle(document.body).backgroundColor || "#eeeef1"; x.fillRect(0, 0, 1600, 1000);
-  x.filter = "blur(70px)";
-  const streak = (y: number, h: number, col: string, a: number) => {
-    x.save(); x.translate(800, y); x.rotate(-0.24);
-    const g = x.createLinearGradient(-900, 0, 900, 0);
-    g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, col); g.addColorStop(1, "rgba(255,255,255,0)");
-    x.globalAlpha = a; x.fillStyle = g; x.fillRect(-900, -h / 2, 1800, h); x.restore();
+  const glow = (cx: number, cy: number, r: number, col: string, a: number) => {
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, col); g.addColorStop(1, "rgba(255,255,255,0)");
+    x.globalAlpha = a; x.fillStyle = g; x.fillRect(0, 0, 1600, 1000);
   };
-  streak(330, 150, "#7fa6ff", 0.75);
-  streak(520, 120, "#ff9fcd", 0.6);
-  streak(690, 110, "#8fe6c6", 0.55);
-  x.filter = "none";
+  glow(180, 420, 520, "#6d90ff", 0.55);
+  glow(1420, 380, 520, "#62dcb0", 0.5);
+  glow(800, 880, 600, "#9db8ff", 0.35);
+  glow(800, 120, 420, "#ffffff", 0.6);
+  x.globalAlpha = 1;
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 scene.background = backdrop();
 
 const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-cam.position.set(0, 0.4, 13);
-const key = new THREE.DirectionalLight(0xffffff, 1.7);
-key.position.set(-3, 9, 5); key.castShadow = true;
-key.shadow.mapSize.setScalar(innerWidth < 820 ? 1024 : 2048); key.shadow.radius = 8;
-Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 });
-scene.add(key, new THREE.AmbientLight(0xffffff, 0.25));
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.06 }));
-floor.rotation.x = -Math.PI / 2; floor.position.y = -2.7; floor.receiveShadow = true; scene.add(floor);
+cam.position.set(0, 0, 16);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 8, 6);
+const rim = new THREE.DirectionalLight(0xbfe9ff, 1.4); rim.position.set(6, -3, 4);
+scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.35));
 
-/* ---------- materials ---------- */
-const css = getComputedStyle(document.documentElement);
-const col = (v: string, fb: string) => new THREE.Color(css.getPropertyValue(v).trim() || fb);
-// every form is glass: clear, or lightly tinted with one of the page colours
-const glassOf = (tint?: THREE.Color, o: Partial<THREE.MeshPhysicalMaterialParameters> = {}) => new THREE.MeshPhysicalMaterial({
-  color: 0xffffff, transmission: 1, thickness: 1.2, roughness: 0.04, ior: 1.5, dispersion: 4,
-  iridescence: 0.5, iridescenceIOR: 1.3, clearcoat: 1, clearcoatRoughness: 0.04, specularIntensity: 1,
-  attenuationColor: tint ?? new THREE.Color(0xffffff), attenuationDistance: tint ? 1.6 : Infinity, ...o,
+/* ---------- the disc: a thick puck with a raised rim, like a glass petri dish ---------- */
+function discGeometry() {
+  const T = 0.34, rimW = 0.15, dip = 0.11, pts: THREE.Vector2[] = [];
+  const arc = (cx: number, cy: number, r: number, a0: number, a1: number, n = 10) => {
+    for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * (i / n); pts.push(new THREE.Vector2(cx + Math.cos(a) * r, cy + Math.sin(a) * r)); }
+  };
+  pts.push(new THREE.Vector2(0, -T / 2));
+  arc(1 - 0.09, -T / 2 + 0.09, 0.09, -Math.PI / 2, 0);          // bottom outer corner
+  arc(1 - 0.07, T / 2 - 0.07, 0.07, 0, Math.PI / 2);             // top outer corner
+  arc(1 - rimW + 0.05, T / 2 - 0.05, 0.05, Math.PI / 2, Math.PI); // top inner corner of the rim
+  pts.push(new THREE.Vector2(1 - rimW - 0.03, T / 2 - dip));       // down into the face
+  pts.push(new THREE.Vector2(0, T / 2 - dip));
+  const g = new THREE.LatheGeometry(pts, small ? 72 : 112);
+  g.computeVertexNormals();
+  return g;
+}
+const geo = discGeometry();
+
+const glass = (color: string, att: string, dist: number) => new THREE.MeshPhysicalMaterial({
+  color, transmission: 1, thickness: 1.4, roughness: 0.06, ior: 1.52, dispersion: 3.5,
+  iridescence: 0.75, iridescenceIOR: 1.35, iridescenceThicknessRange: [160, 720],
+  clearcoat: 1, clearcoatRoughness: 0.05, specularIntensity: 1, envMapIntensity: 1.2,
+  attenuationColor: new THREE.Color(att), attenuationDistance: dist,
 });
-const clear = glassOf(undefined, { iridescence: 0.9, dispersion: 6 });
-const gloss = (c: THREE.Color) => glassOf(c);
-const blue = col("--a2", "#2f4bff");
+const MAT = {
+  b: glass("#7d98ff", "#2f4bff", 0.5),   // deep blue
+  s: glass("#e6efff", "#8fb0ff", 1.3),   // pale sky
+  m: glass("#d4fbec", "#22c993", 0.7),   // mint
+};
+const SHADOW = { b: "#4f6bff", s: "#8fb0ff", m: "#35c99a" } as const;
 
-const shadowed = (o: THREE.Object3D) => { o.traverse((m) => { if ((m as THREE.Mesh).isMesh) (m as THREE.Mesh).castShadow = true; }); return o; };
+// soft coloured shadow: a blurred ellipse lying under the disc
+const blob = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 128;
+  const x = c.getContext("2d")!, g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.45, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+})();
 
-/* ---------- 1. AI sparkle: a four-point star with a small one beside it ---------- */
-function sparkleShape(r: number, k = 0.2) {
-  const s = new THREE.Shape();
-  const pts = [[0, r], [r, 0], [0, -r], [-r, 0]];
-  s.moveTo(0, r);
-  for (let i = 0; i < 4; i++) {
-    const [x2, y2] = pts[(i + 1) % 4];
-    s.quadraticCurveTo(0 + (pts[i][0] + x2) * k, 0 + (pts[i][1] + y2) * k, x2, y2);
-  }
-  return s;
-}
-function makeSparkle() {
-  const g = new THREE.Group();
-  const ex = { depth: 0.42, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.045, bevelSegments: 6, curveSegments: 64 };
-  const big = new THREE.Mesh(new THREE.ExtrudeGeometry(sparkleShape(1.9), ex), clear);
-  big.geometry.center();
-  const small = new THREE.Mesh(new THREE.ExtrudeGeometry(sparkleShape(0.7), ex), gloss(blue));
-  small.geometry.center(); small.position.set(1.75, 1.45, 0.3);
-  g.add(big, small);
-  return shadowed(g);
-}
+/* ---------- layout: positions as fractions of the visible half width / half height ---------- */
+type Slot = { x: number; y: number; z: number; r: number; tx: number; tz: number; c: keyof typeof MAT };
+const WIDE: Slot[] = [
+  { x: -1.0, y: 0.5, z: 0.6, r: 0.62, tx: 1.05, tz: 0.55, c: "b" },
+  { x: -0.82, y: -0.06, z: 1.4, r: 0.64, tx: 1.18, tz: 0.62, c: "s" },
+  { x: -0.5, y: -0.45, z: 0.4, r: 0.29, tx: 1.0, tz: 0.85, c: "m" },
+  { x: -0.22, y: -0.68, z: -0.2, r: 0.2, tx: 0.92, tz: 1.1, c: "b" },
+  { x: 1.0, y: 0.52, z: 0.6, r: 0.6, tx: 1.05, tz: -0.6, c: "m" },
+  { x: 0.82, y: -0.04, z: 1.4, r: 0.63, tx: 1.18, tz: -0.55, c: "b" },
+  { x: 0.5, y: -0.43, z: 0.4, r: 0.29, tx: 1.0, tz: -0.82, c: "s" },
+  { x: 0.23, y: -0.68, z: -0.2, r: 0.2, tx: 0.95, tz: -1.1, c: "m" },
+];
+const NARROW: Slot[] = [
+  { x: -1.08, y: 0.74, z: 0.6, r: 0.25, tx: 1.05, tz: 0.55, c: "b" },
+  { x: -1.02, y: -0.5, z: 1.2, r: 0.27, tx: 1.15, tz: 0.6, c: "s" },
+  { x: -0.42, y: -0.8, z: 0.4, r: 0.12, tx: 1.0, tz: 0.85, c: "m" },
+  { x: -0.1, y: 0.95, z: -0.4, r: 0.09, tx: 0.9, tz: 1.1, c: "b" },
+  { x: 1.08, y: 0.7, z: 0.6, r: 0.24, tx: 1.05, tz: -0.6, c: "m" },
+  { x: 1.02, y: -0.46, z: 1.2, r: 0.27, tx: 1.15, tz: -0.55, c: "b" },
+  { x: 0.46, y: -0.82, z: 0.4, r: 0.12, tx: 1.0, tz: -0.82, c: "s" },
+  { x: 0.55, y: 0.93, z: -0.4, r: 0.08, tx: 0.95, tz: -1.1, c: "m" },
+];
 
-/* ---------- 2. database: three stacked rounded discs ---------- */
-function disc() {
-  // a lathe profile: flat top and bottom with rounded edges
-  const r = 1.55, h = 0.62, e = 0.18, p: THREE.Vector2[] = [];
-  p.push(new THREE.Vector2(0, -h / 2));
-  for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + (i / 8) * (Math.PI / 2); p.push(new THREE.Vector2(r - e + Math.cos(a) * e, -h / 2 + e + Math.sin(a) * e)); }
-  for (let i = 0; i <= 8; i++) { const a = (i / 8) * (Math.PI / 2); p.push(new THREE.Vector2(r - e + Math.cos(a) * e, h / 2 - e + Math.sin(a) * e)); }
-  p.push(new THREE.Vector2(0, h / 2));
-  return new THREE.LatheGeometry(p, 96);
-}
-function makeDB() {
-  const g = new THREE.Group(), geo = disc();
-  const mats = [gloss(blue), clear, gloss(col("--a1", "#b9d4ff"))];
-  [-0.82, 0, 0.82].forEach((y, i) => {
-    const m = new THREE.Mesh(geo, mats[i]); m.position.y = y; g.add(m);
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 24), new THREE.MeshBasicMaterial({ color: 0x3ddc84 }));
-    dot.position.set(1.12, y, 0.95); g.add(dot); // status lights
+type Disc = { mesh: THREE.Mesh; shadow: THREE.Mesh; i: number; phase: number;
+  home: THREE.Vector3; r: number; tx: number; tz: number; out: number; up: number; turn: number };
+const discs: Disc[] = WIDE.map((s, i) => {
+  const mesh = new THREE.Mesh(geo, MAT[s.c]);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+    map: blob, color: SHADOW[s.c], transparent: true, opacity: 0.32, depthWrite: false }));
+  scene.add(shadow, mesh);
+  return { mesh, shadow, i, phase: i * 1.7, home: new THREE.Vector3(), r: 1, tx: s.tx, tz: s.tz,
+    out: 0.45 + (i % 4) * 0.12, up: 1.2 + (3 - (i % 4)) * 0.55, turn: (i % 2 ? -1 : 1) * (0.9 + (i % 3) * 0.35) };
+});
+let floorY = -3, hw = 6, hh = 4;
+
+function layout() {
+  const w = host.clientWidth, h = host.clientHeight, aspect = w / h;
+  renderer.setSize(w, h, false); cam.aspect = aspect; cam.updateProjectionMatrix();
+  hh = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z; hw = hh * aspect;
+  const narrow = aspect < 0.8, slots = narrow ? NARROW : WIDE;
+  const rScale = narrow ? 1 : Math.min(1, 0.55 + aspect * 0.28);
+  floorY = -hh * (narrow ? 0.98 : 0.9);
+  discs.forEach((d) => {
+    const s = slots[d.i];
+    d.home.set(s.x * hw, s.y * hh, s.z); d.r = s.r * hh * rScale; d.tx = s.tx; d.tz = s.tz;
   });
-  g.rotation.x = 0.28;
-  return shadowed(g);
 }
+new ResizeObserver(layout).observe(host); layout();
 
-/* ---------- 3. analytics: rising bars on a glass base with a glass ball ---------- */
-function makeChart() {
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(new RoundedBoxGeometry(4.2, 0.18, 1.6, 4, 0.08), clear);
-  base.position.y = -1.3; g.add(base);
-  const hs = [1.1, 1.9, 1.45, 2.7], cs = [col("--a1", "#b9d4ff"), col("--a3", "#ffc2dd"), col("--a4", "#bff0dd"), blue];
-  hs.forEach((h, i) => {
-    const b = new THREE.Mesh(new RoundedBoxGeometry(0.72, h, 0.72, 4, 0.14), gloss(cs[i]));
-    b.position.set(-1.5 + i * 1, -1.2 + h / 2, 0); b.userData.h = h; g.add(b);
-  });
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.32, 48, 48), clear);
-  ball.position.set(1.5, 1.85, 0); g.add(ball);
-  g.rotation.set(0.15, -0.35, 0);
-  return shadowed(g);
-}
-
-/* ---------- 4. a laptop made of glass, with a soft glowing screen ---------- */
-const glass = glassOf(new THREE.Color(0xd6e4ff), { thickness: 0.9 });
-const frosted = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: 0.3, roughness: 0.45, ior: 1.4 });
-function glowTexture() {
-  const c = document.createElement("canvas"); c.width = 512; c.height = 320;
-  const x = c.getContext("2d")!;
-  const g = x.createLinearGradient(0, 0, 512, 320);
-  g.addColorStop(0, "#9fbcff"); g.addColorStop(0.5, "#f3c4e4"); g.addColorStop(1, "#b5f0dc");
-  x.fillStyle = g; x.fillRect(0, 0, 512, 320);
-  const r = x.createRadialGradient(256, 140, 10, 256, 160, 300);
-  r.addColorStop(0, "rgba(255,255,255,.55)"); r.addColorStop(1, "rgba(255,255,255,0)");
-  x.fillStyle = r; x.fillRect(0, 0, 512, 320);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-function makeLaptop() {
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(new RoundedBoxGeometry(4.3, 0.18, 2.9, 4, 0.08), glass);
-  base.position.y = -1.05; g.add(base);
-  const keys = new THREE.Mesh(new RoundedBoxGeometry(3.6, 0.03, 1.15, 2, 0.015), frosted);
-  keys.position.set(0, -0.95, -0.4); g.add(keys);
-  const pad = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.03, 0.8, 2, 0.015), frosted);
-  pad.position.set(0, -0.95, 0.85); g.add(pad);
-  const hinge = new THREE.Group(); hinge.position.set(0, -0.98, -1.42); g.add(hinge);
-  const lid = new THREE.Mesh(new RoundedBoxGeometry(4.3, 2.8, 0.12, 4, 0.06), glass);
-  lid.position.y = 1.4; hinge.add(lid);
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 2.42), new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, opacity: 0.85, toneMapped: false }));
-  screen.position.set(0, 1.42, 0.065); hinge.add(screen);
-  hinge.rotation.x = -0.22;
-  g.rotation.set(0.32, -0.42, 0);
-  return shadowed(g);
-}
-
-/* ---------- assemble ---------- */
-const group = new THREE.Group(); scene.add(group);
-const forms = [makeSparkle(), makeDB(), makeChart(), makeLaptop()];
-forms.forEach((f, i) => { f.scale.setScalar(i === 0 ? 1 : 0.0001); f.visible = i === 0; group.add(f); });
-
-/* ---------- switching between forms ---------- */
-const HOLD = 3600, SWAP = 1300;
-let cur = 0, next = -1, swapAt = 0, lastSwitch = performance.now();
-// one smooth curve for both forms: no overshoot, no pop
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const SPIN = 1.4; // radians a form turns while it leaves or arrives
-const spin = forms.map(() => 0);
-function go(i: number, now = performance.now()) {
-  if (i === cur || next !== -1) return;
-  next = i; swapAt = now; lastSwitch = now;
-  forms[next].visible = true;
-  dispatchEvent(new CustomEvent("hero:shape", { detail: next }));
-}
-addEventListener("hero:goto", (e) => go((e as CustomEvent<number>).detail));
-
-function size() {
-  const w = host.clientWidth, h = host.clientHeight;
-  renderer.setSize(w, h, false); cam.aspect = w / h;
-  cam.position.z = w / h < 0.8 ? 21 : w / h < 1.2 ? 16.5 : 13;
-  cam.updateProjectionMatrix();
-}
-new ResizeObserver(size).observe(host); size();
-
+/* ---------- motion ---------- */
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let rx = 0, ry = 0, visible = true; const t0 = performance.now();
+let visible = true, rx = 0, ry = 0, sp = 0;
+const t0 = performance.now();
 new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(host);
+const expo = (k: number) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 function frame(now: number) {
   requestAnimationFrame(frame);
-  if (!visible || document.hidden || H.p >= 0.999) return;
-  const t = still ? 0 : (now - t0) / 1000, p = H.p;
+  if (!visible || document.hidden) return;
+  const t = (now - t0) / 1000;
+  sp += (H.p - sp) * (still ? 1 : 0.09);                 // smoothed scroll progress
+  rx += (H.my - rx) * 0.05; ry += (H.mx - ry) * 0.05;   // smoothed pointer
 
-  if (!still && next === -1 && now - lastSwitch > HOLD) go((cur + 1) % forms.length, now);
-  if (next !== -1) {
-    const k = ease(Math.min(1, (now - swapAt) / SWAP));
-    // both forms move at the same time: one shrinks and turns away while the other grows and turns in
-    forms[cur].scale.setScalar(Math.max(0.0001, 1 - k)); spin[cur] = k * SPIN;
-    forms[next].scale.setScalar(Math.max(0.0001, k)); spin[next] = (k - 1) * SPIN;
-    if (k >= 1) { forms[cur].visible = false; spin[cur] = 0; cur = next; next = -1; }
+  for (const d of discs) {
+    const intro = still ? 1 : expo(clamp((t - 0.15 - d.i * 0.06) / 1.5));
+    const float = still ? 0 : Math.sin(t * 0.7 + d.phase);
+    const depth = 0.6 + d.home.z * 0.35;
+    const side = Math.sign(d.home.x) || 1;
+    // where it sits: home, nudged by the pointer, pushed out and up by the scroll
+    const x = d.home.x * (1 + sp * d.out) + ry * 0.35 * depth + side * (1 - intro) * hw * 0.5;
+    const y = d.home.y + float * 0.1 * d.r + rx * -0.22 * depth + sp * d.up * hh * 0.45 - (1 - intro) * hh * 0.6;
+    d.mesh.position.set(x, y, d.home.z + sp * 2);
+    d.mesh.scale.setScalar(Math.max(0.0001, d.r * intro));
+    d.mesh.rotation.set(
+      d.tx + Math.sin(t * 0.45 + d.phase) * 0.05 + sp * d.turn * 0.9 + (1 - intro) * 1.4,
+      t * 0.12 + d.phase,
+      d.tz + Math.cos(t * 0.38 + d.phase) * 0.04 + sp * d.turn * 0.5,
+    );
+    // shadow: under the disc on the floor, smaller and fainter when the disc is higher up
+    const lift = clamp((y - floorY) / (hh * 1.9));
+    d.shadow.position.set(x, floorY, d.home.z - 0.5);
+    d.shadow.scale.set(d.r * 2.4 * (1 - lift * 0.45), d.r * 0.42 * (1 - lift * 0.45), 1);
+    (d.shadow.material as THREE.MeshBasicMaterial).opacity = 0.34 * intro * (1 - lift * 0.8) * (1 - sp);
   }
-
-  // every visible form keeps its own motion running, so nothing jumps when a swap ends
-  const bob = Math.sin(t * 0.8) * 0.12;
-  forms.forEach((f, i) => {
-    if (!f.visible) return;
-    f.position.y = bob;
-    if (i === 0) f.rotation.set(Math.sin(t * 0.6) * 0.15, t * 0.5 + spin[i], Math.sin(t * 0.4) * 0.08);
-    if (i === 1) f.rotation.y = t * 0.35 + spin[i];
-    if (i === 2) { f.rotation.y = -0.35 + Math.sin(t * 0.4) * 0.15 + spin[i]; f.children.forEach((b) => { const h = b.userData.h as number | undefined; if (h) b.scale.y = 0.92 + Math.sin(t * 1.6 + h * 3) * 0.08; }); }
-    if (i === 3) f.rotation.set(0.32, -0.42 + Math.sin(t * 0.35) * 0.12 + spin[i], 0);
-  });
-
-  rx += ((H.my * 0.2) - rx) * 0.06; ry += ((H.mx * 0.35) - ry) * 0.06;
-  group.rotation.set(rx, ry, 0);
-  group.position.y = 0.25 + p * 4;
   renderer.render(scene, cam);
 }
 requestAnimationFrame(frame);

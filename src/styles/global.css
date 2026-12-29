@@ -288,6 +288,8 @@ html{overflow-x:clip}
 .navcta span{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .navcta:hover{background:var(--a2)}
 .navcta:hover span{transform:translateX(3px)}
+@media (max-width:760px){.navcta{position:static;font-size:13px;padding:10px 14px}}
+@media (max-width:560px){.navcta{display:none}}
 .hero{position:relative;height:100svh;min-height:680px;overflow:hidden}
 .stage{position:absolute;inset:0}
 .stage canvas{display:block;width:100%!important;height:100%!important}

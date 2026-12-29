@@ -74,8 +74,10 @@ function glass(deep: string, light: string, face: number, side: THREE.Side) {
         #ifdef USE_CLEARCOAT
           sp += clearcoatSpecularDirect + clearcoatSpecularIndirect;
         #endif
+        // colour = the tint itself, a touch lighter towards the top, plus the reflections and highlights
+        vec3 col = diffuseColor.rgb * (0.82 + 0.28 * normal.y) + sp * 1.1 + fres * 0.18;
         float a = uFace + ring * 0.22 + fres * 0.8 + dot(sp, vec3(0.3, 0.59, 0.11)) * 0.8;
-        gl_FragColor = vec4(outgoingLight, clamp(a, 0.0, 1.0));`);
+        gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));`);
   };
   return m;
 }

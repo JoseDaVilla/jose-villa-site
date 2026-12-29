@@ -126,10 +126,6 @@ addEventListener("keydown", (e) => {
   }
 });
 
-/* ---------- hero clock: local time in Medellín ---------- */
-const clock = document.getElementById("clock");
-const tick = () => { if (clock) clock.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Bogota" }).format(new Date()); };
-tick(); setInterval(tick, 20000);
 
 /* ---------- contact ---------- */
 const copy = $<HTMLButtonElement>("copy");

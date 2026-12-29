@@ -172,7 +172,7 @@ if (reduce) {
 
   // name lines rise on load (whole words, so the letter spacing never changes)
   gsap.from(".name .ln > span", { yPercent: 105, duration: 1.2, ease: "expo.out", stagger: 0.09, delay: 0.15 });
-  gsap.from([".avail", ".hsub", ".hcta", ".nav", ".hfoot"], { opacity: 0, y: 18, duration: 1, ease: "expo.out", delay: 0.45, stagger: 0.08 });
+  gsap.from([".hi", ".hsub", ".hcta", ".nav", ".hfoot"], { opacity: 0, y: 18, duration: 1, ease: "expo.out", delay: 0.45, stagger: 0.08 });
 
   // hero: progress for the 3D scene, text drifts away
   ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => (HERO.p = s.progress) });

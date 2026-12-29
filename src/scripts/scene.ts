@@ -15,7 +15,7 @@ try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPr
 catch (e) { document.documentElement.classList.add("no3d"); throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0x000000, 0);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
 host.appendChild(renderer.domElement);
 document.documentElement.classList.remove("no3d");
@@ -75,8 +75,8 @@ function glass(deep: string, light: string, face: number, side: THREE.Side) {
           sp += clearcoatSpecularDirect + clearcoatSpecularIndirect;
         #endif
         // colour = the tint itself, a touch lighter towards the top, plus the reflections and highlights
-        vec3 col = diffuseColor.rgb * (0.82 + 0.28 * normal.y) + sp * 1.1 + fres * 0.18;
-        float a = uFace + ring * 0.22 + fres * 0.8 + dot(sp, vec3(0.3, 0.59, 0.11)) * 0.8;
+        vec3 col = diffuseColor.rgb * (0.78 + 0.26 * normal.y) + sp * 1.1 + fres * 0.18;
+        float a = uFace + (1.0 - grad) * 0.32 + ring * 0.22 + fres * 0.8 + dot(sp, vec3(0.3, 0.59, 0.11)) * 0.8;
         gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));`);
   };
   return m;

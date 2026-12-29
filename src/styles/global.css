@@ -291,6 +291,7 @@ html{overflow-x:clip}
 @media (max-width:760px){.navcta{position:static;font-size:13px;padding:10px 14px}}
 @media (max-width:560px){.navcta{display:none}}
 .hero{position:relative;height:100svh;min-height:680px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(38% 48% at 6% 42%,#5f86ff2e,transparent 70%),radial-gradient(38% 48% at 94% 38%,#4fd8a82b,transparent 70%);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 .stage{position:absolute;inset:0}
 .stage canvas{display:block;width:100%!important;height:100%!important}
 .fallback{position:absolute;inset:0;opacity:0;transition:opacity .6s}
@@ -312,9 +313,7 @@ html{overflow-x:clip}
 .ghost-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:color-mix(in srgb,#fff 75%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-size:15px;font-weight:600;text-decoration:none;transition:background .3s,border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .ghost-btn:hover{background:#fff;border-color:var(--ink)}
 .ghost-btn:active{transform:scale(.97)}
-.hfoot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(18px,3vw,40px) clamp(18px,2.6vw,32px);font-size:13px;color:var(--mute);pointer-events:none}
-.clock b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;margin-left:4px}
-.place{justify-self:end;color:var(--ink);font-weight:500}
+.hfoot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;align-items:center;padding:0 clamp(18px,3vw,40px) clamp(18px,2.6vw,32px);font-size:13px;color:var(--mute);pointer-events:none}
 .scrollcue{display:flex;align-items:center;gap:10px}
 .scrollcue i{position:relative;width:18px;height:28px;border:1.6px solid currentColor;border-radius:10px}
 .scrollcue i::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:currentColor;animation:wheel 1.8s cubic-bezier(.6,0,.4,1) infinite}
@@ -329,6 +328,5 @@ html{overflow-x:clip}
   .hcta{margin-top:22px;gap:10px}
   .hcta .go-btn,.hcta .ghost-btn{font-size:14px}
   .ghost-btn{min-height:50px;padding:0 20px}
-  .hfoot{grid-template-columns:1fr 1fr;font-size:12px}
-  .scrollcue{display:none}
+  .hfoot{display:none}
 }

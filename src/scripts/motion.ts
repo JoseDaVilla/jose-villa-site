@@ -180,7 +180,7 @@ if (reduce) {
 
   // hero: progress for the 3D scene, text drifts away
   ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => (HERO.p = s.progress) });
-  gsap.to(".hcenter", { y: () => -innerHeight * 0.18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+  gsap.to(".hcenter", { y: () => innerHeight * 0.28, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
 
   // statement words light up as you scroll
   const ws = [...document.querySelectorAll(".state .w")];

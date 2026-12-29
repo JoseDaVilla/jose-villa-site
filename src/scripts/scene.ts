@@ -81,9 +81,9 @@ const glass = (color: string, att: string, dist: number) => new THREE.MeshPhysic
   attenuationColor: new THREE.Color(att), attenuationDistance: dist,
 });
 const MAT = {
-  b: glass("#7d98ff", "#2f4bff", 0.5),   // deep blue
-  s: glass("#e6efff", "#8fb0ff", 1.3),   // pale sky
-  m: glass("#d4fbec", "#22c993", 0.7),   // mint
+  b: glass("#aebfff", "#3d5cff", 2.4),   // blue
+  s: glass("#f3f7ff", "#9db8ff", 6),     // pale sky
+  m: glass("#e6fff5", "#27cf98", 3),     // mint
 };
 const SHADOW = { b: "#4f6bff", s: "#8fb0ff", m: "#35c99a" } as const;
 

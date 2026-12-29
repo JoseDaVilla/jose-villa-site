@@ -52,8 +52,8 @@ const geo = (() => {
 function glass(deep: string, light: string, face: number, side: THREE.Side) {
   const m = new THREE.MeshPhysicalMaterial({
     color: 0xffffff, roughness: 0.1, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03,
-    iridescence: 0.8, iridescenceIOR: 1.3, iridescenceThicknessRange: [250, 800],
-    envMapIntensity: 1.25, transparent: true, depthWrite: false, side, dithering: true,
+    iridescence: 0.45, iridescenceIOR: 1.3, iridescenceThicknessRange: [250, 800],
+    envMapIntensity: 0.9, transparent: true, depthWrite: false, side, dithering: true,
   });
   const u = { uDeep: { value: new THREE.Color(deep) }, uLight: { value: new THREE.Color(light) }, uFace: { value: side === THREE.BackSide ? face * 0.55 : face } };
   m.onBeforeCompile = (s) => {
@@ -80,9 +80,9 @@ function glass(deep: string, light: string, face: number, side: THREE.Side) {
   return m;
 }
 const COLORS = {
-  b: ["#1d4ae6", "#a9c6ff", 0.42],  // blue
-  s: ["#4f86ff", "#eaf2ff", 0.24],  // light sky
-  m: ["#0fae84", "#c4f8e6", 0.32],  // mint
+  b: ["#0f3fe0", "#7fa6ff", 0.6],  // blue
+  s: ["#3a74ff", "#cfe0ff", 0.42],  // light sky
+  m: ["#06a77a", "#9af0d2", 0.5],  // mint
 } as const;
 type C = keyof typeof COLORS;
 const MATS = Object.fromEntries((Object.keys(COLORS) as C[]).map((c) => {
@@ -107,18 +107,18 @@ const blob = (() => {
 type Member = { r: number; c: C; off?: [number, number, number] };
 type Slot = { x: number; y: number; z: number; open: number; tz: number; m: Member[] };
 const WIDE: Slot[] = [
-  { x: -0.93, y: 0.16, z: 0, open: 0.55, tz: 0.6, m: [{ r: 0.48, c: "b" }, { r: 0.5, c: "s", off: [0.05, 0.3, 1.25] }] },
+  { x: -0.93, y: 0.16, z: 0, open: 0.55, tz: 0.6, m: [{ r: 0.46, c: "b" }, { r: 0.5, c: "s", off: [0.1, 0.85, 0.25] }] },
   { x: -0.5, y: -0.47, z: 0.6, open: 0.42, tz: 0.85, m: [{ r: 0.22, c: "m" }] },
   { x: -0.2, y: -0.66, z: 0.2, open: 0.36, tz: 1.05, m: [{ r: 0.16, c: "b" }] },
-  { x: 0.93, y: 0.06, z: 0, open: 0.55, tz: -0.6, m: [{ r: 0.48, c: "b" }, { r: 0.48, c: "m", off: [0.1, 0.95, -0.35] }] },
+  { x: 0.93, y: 0.06, z: 0, open: 0.55, tz: -0.6, m: [{ r: 0.46, c: "b" }, { r: 0.48, c: "m", off: [-0.05, 0.3, 1.15] }] },
   { x: 0.47, y: -0.44, z: 0.6, open: 0.42, tz: -0.85, m: [{ r: 0.22, c: "s" }] },
   { x: 0.21, y: -0.66, z: 0.2, open: 0.36, tz: -1.05, m: [{ r: 0.16, c: "m" }] },
 ];
 const NARROW: Slot[] = [
-  { x: -1.02, y: 0.52, z: 0, open: 0.55, tz: 0.6, m: [{ r: 0.24, c: "b" }, { r: 0.25, c: "s", off: [0.05, 0.3, 1.25] }] },
+  { x: -1.02, y: 0.52, z: 0, open: 0.55, tz: 0.6, m: [{ r: 0.23, c: "b" }, { r: 0.25, c: "s", off: [0.1, 0.85, 0.25] }] },
   { x: -0.55, y: -0.6, z: 0.6, open: 0.42, tz: 0.85, m: [{ r: 0.11, c: "m" }] },
   { x: -0.12, y: -0.74, z: 0.2, open: 0.36, tz: 1.05, m: [{ r: 0.075, c: "b" }] },
-  { x: 1.02, y: -0.52, z: 0, open: 0.55, tz: -0.6, m: [{ r: 0.24, c: "b" }, { r: 0.24, c: "m", off: [0.1, 0.95, -0.35] }] },
+  { x: 1.02, y: -0.52, z: 0, open: 0.55, tz: -0.6, m: [{ r: 0.23, c: "b" }, { r: 0.24, c: "m", off: [-0.05, 0.3, 1.15] }] },
   { x: 0.6, y: 0.56, z: 0.6, open: 0.42, tz: -0.85, m: [{ r: 0.1, c: "s" }] },
   { x: 0.22, y: 0.7, z: 0.2, open: 0.36, tz: -1.05, m: [{ r: 0.07, c: "m" }] },
 ];
@@ -151,7 +151,7 @@ function layout() {
   floorY = -hh * (narrow ? 0.95 : 0.86);
   rigs.forEach((rg) => {
     const s = slots[rg.i];
-    rg.home.set(s.x * hw, s.y * hh, s.z); rg.tx = Math.asin(s.open); rg.tz = s.tz;
+    rg.home.set(s.x * hw, s.y * hh, s.z); rg.tx = Math.asin(s.open); rg.tz = s.tz + Math.PI;   // rolled half a turn so the faces lean towards the centre and read open
     const r0 = s.m[0].r * hh * k;
     rg.discs.forEach((d, j) => {
       const m = s.m[j]; d.r = m.r * hh * k;
